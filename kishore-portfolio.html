@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kishore Rukmangadhan | Risk & Compliance Analyst</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #0f1623;
+            --bg-card: #131b2e;
+            --bg-hover: #1a2540;
+            --accent: #14b8a6;
+            --accent-light: #5eead4;
+            --accent-glow: rgba(20, 184, 166, 0.15);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: rgba(148, 163, 184, 0.1);
+            --gradient-1: #14b8a6;
+            --gradient-2: #0ea5e9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.8rem 5%;
+            background: rgba(10, 14, 23, 0.95);
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, var(--accent-glow) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(2deg); }
+            66% { transform: translate(-20px, 20px) rotate(-2deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero-badge i {
+            font-size: 0.7rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .tagline {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            min-height: 2rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero .summary {
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            font-size: 1rem;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.8s both;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            color: white;
+            box-shadow: 0 4px 20px rgba(20, 184, 166, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(20, 184, 166, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-hover);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 4rem;
+            animation: fadeInUp 0.8s ease 1s both;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: var(--accent-glow);
+            color: var(--accent);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--bg-secondary);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-text h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .about-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .about-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px rgba(20, 184, 166, 0.1);
+        }
+
+        .about-card i {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+
+        .about-card h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skill-category {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            border-color: var(--accent);
+            box-shadow: 0 10px 40px rgba(20, 184, 166, 0.08);
+        }
+
+        .skill-category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-category-header i {
+            font-size: 1.5rem;
+            color: var(--accent);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-glow);
+            border-radius: 10px;
+        }
+
+        .skill-category-header h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .skill-tag {
+            padding: 0.4rem 1rem;
+            background: var(--bg-hover);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent-glow);
+            color: var(--accent-light);
+            border-color: var(--accent);
+        }
+
+        /* Experience Section */
+        .experience {
+            background: var(--bg-secondary);
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent), var(--gradient-2));
+            opacity: 0.3;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 420px;
+            margin: 0 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            border-color: var(--accent);
+            box-shadow: 0 10px 40px rgba(20, 184, 166, 0.1);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            top: 2rem;
+            right: -2.4rem;
+            border: 3px solid var(--bg-secondary);
+            box-shadow: 0 0 0 4px var(--accent-glow);
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            right: auto;
+            left: -2.4rem;
+        }
+
+        .timeline-date {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--accent-glow);
+            color: var(--accent);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .timeline-content h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-content .company {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-content .location {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .timeline-content ul li {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+            padding-left: 1.2rem;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .timeline-content ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gradient-1), var(--gradient-2));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(20, 184, 166, 0.12);
+        }
+
+        .project-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-glow);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-icon i {
+            font-size: 1.3rem;
+            color: var(--accent);
+        }
+
+        .project-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* Education & Leadership */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: var(--accent);
+        }
+
+        .info-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .info-card h3 i {
+            color: var(--accent);
+        }
+
+        .edu-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .edu-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .edu-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .edu-item .institution {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .edu-item .details {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+        }
+
+        .award-item {
+            background: var(--bg-hover);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 3px solid var(--accent);
+        }
+
+        .award-item h4 {
+            color: var(--accent-light);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .award-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--bg-secondary);
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 1rem;
+        }
+
+        .contact > .contact-content > p {
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            border-color: var(--accent);
+            background: var(--bg-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(20, 184, 166, 0.1);
+        }
+
+        .contact-link i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .footer {
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .mobile-menu .close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 5%;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .timeline::before {
+                left: 20px;
+            }
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+            .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot {
+                left: 12px;
+                right: auto;
+            }
+            .timeline-content {
+                margin: 0;
+                max-width: 100%;
+            }
+            .hero-stats {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .about-cards {
+                grid-template-columns: 1fr;
+            }
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            .contact-link {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">
+            <i class="fas fa-shield-halved"></i>
+            Kishore
+        </a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-btn" onclick="toggleMenu()">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="#about" onclick="toggleMenu()">About</a>
+        <a href="#skills" onclick="toggleMenu()">Skills</a>
+        <a href="#experience" onclick="toggleMenu()">Experience</a>
+        <a href="#projects" onclick="toggleMenu()">Projects</a>
+        <a href="#contact" onclick="toggleMenu()">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-circle"></i>
+                Available for Opportunities
+            </div>
+            <h1>
+                Hi, I'm <span class="highlight">Kishore Rukmangadhan</span>
+            </h1>
+            <div class="tagline" id="typewriter"></div>
+            <p class="summary">
+                Risk & Compliance Analyst with 4+ years of experience across fintech and payment ecosystems. 
+                Specializing in merchant onboarding, AML/KYC compliance, fraud detection, chargeback operations, 
+                and regulatory complaint management.
+            </p>
+            <div class="hero-buttons">
+                <a href="#experience" class="btn btn-primary">
+                    <i class="fas fa-briefcase"></i>
+                    View Experience
+                </a>
+                <a href="mailto:kishore.rukmangadhan@gmail.com" class="btn btn-secondary">
+                    <i class="fas fa-envelope"></i>
+                    Get in Touch
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">4+</span>
+                    <span class="stat-label">Years Exp</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">2000+</span>
+                    <span class="stat-label">Cases Resolved</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">25%</span>
+                    <span class="stat-label">Fraud Detection ↑</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-header animate-on-scroll">
+            <span class="section-tag">About Me</span>
+            <h2>Profile Summary</h2>
+            <p>A dedicated Risk & Compliance professional with a strong track record in the fintech and payments industry.</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-text animate-on-scroll">
+                <h3>Building Trust in Financial Ecosystems</h3>
+                <p>
+                    I am a Risk & Compliance Analyst with 4+ years of hands-on experience across fintech and payment ecosystems. 
+                    My expertise spans merchant onboarding, AML/KYC compliance, fraud detection, chargeback operations, 
+                    dispute handling, and cybercrime case resolution.
+                </p>
+                <p>
+                    I have a proven track record of improving fraud detection efficiency by 25%, reducing onboarding TAT, 
+                    and integrating critical compliance infrastructures including AML tools, KYC APIs, and Aadhaar Vault systems. 
+                    I thrive at the intersection of risk, technology, and regulatory compliance.
+                </p>
+                <a href="#contact" class="btn btn-primary" style="margin-top: 1rem;">
+                    <i class="fas fa-paper-plane"></i>
+                    Let's Connect
+                </a>
+            </div>
+            <div class="about-cards">
+                <div class="about-card animate-on-scroll">
+                    <i class="fas fa-shield-halved"></i>
+                    <h4>Risk Management</h4>
+                    <p>Proficiency in risk identification and strategic mitigation across payment ecosystems.</p>
+                </div>
+                <div class="about-card animate-on-scroll">
+                    <i class="fas fa-gavel"></i>
+                    <h4>Regulatory Compliance</h4>
+                    <p>Deep expertise in KYC, AML, RBI CMS, and nodal escalation frameworks.</p>
+                </div>
+                <div class="about-card animate-on-scroll">
+                    <i class="fas fa-lightbulb"></i>
+                    <h4>Problem Solving</h4>
+                    <p>Exceptional analytical capabilities driving operational efficiency improvements.</p>
+                </div>
+                <div class="about-card animate-on-scroll">
+                    <i class="fas fa-users"></i>
+                    <h4>Leadership</h4>
+                    <p>Experienced in leading support teams and fostering positive work environments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="section-header animate-on-scroll">
+            <span class="section-tag">Expertise</span>
+            <h2>Core Skills</h2>
+            <p>A comprehensive toolkit built across risk, compliance, and fintech operations.</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-category animate-on-scroll">
+                <div class="skill-category-header">
+                    <i class="fas fa-shield-halved"></i>
+                    <h3>Risk & Compliance</h3>
+                </div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Merchant Underwriting</span>
+                    <span class="skill-tag">AML</span>
+                    <span class="skill-tag">KYC</span>
+                    <span class="skill-tag">C-KYC</span>
+                    <span class="skill-tag">Transaction Monitoring</span>
+                    <span class="skill-tag">Fraud Detection</span>
+                    <span class="skill-tag">Merchant Risk Profiling</span>
+                    <span class="skill-tag">MCC Evaluation</span>
+                    <span class="skill-tag">Chargebacks</span>
+                    <span class="skill-tag">RBI CMS</span>
+                    <span class="skill-tag">Nodal Escalations</span>
+                    <span class="skill-tag">Cybercrime Cases</span>
+                </div>
+            </div>
+            <div class="skill-category animate-on-scroll">
+                <div class="skill-category-header">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Tools & Technologies</h3>
+                </div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Excel (Advanced)</span>
+                    <span class="skill-tag">Payment Gateway Systems</span>
+                    <span class="skill-tag">Risk Engines</span>
+                    <span class="skill-tag">API Integrations</span>
+                    <span class="skill-tag">Jira</span>
+                    <span class="skill-tag">Confluence</span>
+                    <span class="skill-tag">AML Tools</span>
+                    <span class="skill-tag">Tutelar Platforms</span>
+                </div>
+            </div>
+            <div class="skill-category animate-on-scroll">
+                <div class="skill-category-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Business & Analytics</h3>
+                </div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Risk Rule Building</span>
+                    <span class="skill-tag">Data Analysis</span>
+                    <span class="skill-tag">Workflow Optimization</span>
+                    <span class="skill-tag">Requirement Gathering</span>
+                    <span class="skill-tag">Market Research</span>
+                    <span class="skill-tag">Product Research</span>
+                    <span class="skill-tag">Stakeholder Management</span>
+                    <span class="skill-tag">BRD Authoring</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="section-header animate-on-scroll">
+            <span class="section-tag">Career</span>
+            <h2>Professional Experience</h2>
+            <p>My journey through fintech, risk, and compliance roles.</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-content">
+                    <span class="timeline-date">Oct 2024 – Sep 2025</span>
+                    <h3>Assistant Manager – R&D</h3>
+                    <div class="company">Xylium Global Services Pvt Ltd</div>
+                    <div class="location">Chennai, Tamil Nadu</div>
+                    <ul>
+                        <li>Led end-to-end merchant onboarding across multiple banks and payment gateway partners, performing in-depth KYC/CDD analysis.</li>
+                        <li>Executed CIP checks and conducted CDD and Enhanced Due Diligence (EDD) based on merchant risk classification.</li>
+                        <li>Conducted sanctions screening using Tutelar platforms, covering PEPs, global watchlists, and adverse media.</li>
+                        <li>Streamlined onboarding processes, improving TAT and reducing manual intervention.</li>
+                    </ul>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-content">
+                    <span class="timeline-date">Apr 2023 – Present</span>
+                    <h3>Risk Analyst – R&D</h3>
+                    <div class="company">Tutelar Technologies Pvt Ltd</div>
+                    <div class="location">Chennai, Tamil Nadu</div>
+                    <ul>
+                        <li>Designed and implemented automated risk assessment rules, improving fraud detection efficiency by 25%.</li>
+                        <li>Performed sanctions screening and adverse media monitoring to identify high-risk entities and PEP exposure.</li>
+                        <li>Monitored and investigated flagged transactions, conducting root-cause analysis and risk classification.</li>
+                        <li>Authored detailed BRDs, risk logic documents, and compliance workflows for system enhancements.</li>
+                        <li>Collaborated with engineering teams to integrate KYC, AML, and transaction monitoring modules.</li>
+                    </ul>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-content">
+                    <span class="timeline-date">May 2022 – Apr 2023</span>
+                    <h3>Risk Analyst – Risk & Compliance</h3>
+                    <div class="company">Ippopay Technologies Pvt Ltd</div>
+                    <div class="location">Chennai, Tamil Nadu</div>
+                    <ul>
+                        <li>Managed and resolved 2000+ high-risk and compliance cases across the chargeback lifecycle.</li>
+                        <li>Handled RBI CMS, Nodal escalations, NCH complaints, and unauthorized transaction disputes.</li>
+                        <li>Investigated cybercrime cases involving 91 CrPC, 420 IPC, FIR filings, and debit freeze actions.</li>
+                        <li>Improved dispute resolution turnaround time by 15% through optimized case routing and workflows.</li>
+                    </ul>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-content">
+                    <span class="timeline-date">Aug 2021 – Apr 2022</span>
+                    <h3>Key Account Executive</h3>
+                    <div class="company">Ippopay Technologies Pvt Ltd</div>
+                    <div class="location">Chennai, Tamil Nadu</div>
+                    <ul>
+                        <li>Improved merchant conversion rates by 30% through tailored product demonstrations and consultative sales.</li>
+                        <li>Reduced onboarding turnaround time by 20% by optimizing documentation flows.</li>
+                        <li>Ensured end-to-end KYC compliance during merchant onboarding.</li>
+                        <li>Prepared structured monthly MIS and performance reports for data-driven leadership decisions.</li>
+                    </ul>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="section-header animate-on-scroll">
+            <span class="section-tag">Portfolio</span>
+            <h2>Key Projects</h2>
+            <p>Strategic initiatives that strengthened compliance infrastructure and operational capabilities.</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card animate-on-scroll">
+                <div class="project-icon">
+                    <i class="fas fa-money-bill-transfer"></i>
+                </div>
+                <h3>Anti-Money Laundering Implementation</h3>
+                <p>Directed the integration of an advanced AML product into the proprietary tool, significantly bolstering detection and deterrence of financial crimes — a pivotal step in the organization's growth trajectory.</p>
+            </div>
+            <div class="project-card animate-on-scroll">
+                <div class="project-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3>Aadhaar Data Vault Implementation</h3>
+                <p>Orchestrated the incorporation of the government-endorsed Aadhaar Data Vault, fortifying data security infrastructure and ensuring stringent protection of sensitive user data in alignment with government norms.</p>
+            </div>
+            <div class="project-card animate-on-scroll">
+                <div class="project-icon">
+                    <i class="fas fa-id-card"></i>
+                </div>
+                <h3>KYC API Incorporation</h3>
+                <p>Championed the integration of a comprehensive KYC API for document validation, streamlining user verification and augmenting operational efficiency and user interface experience.</p>
+            </div>
+            <div class="project-card animate-on-scroll">
+                <div class="project-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h3>Business Corporation API Implementation</h3>
+                <p>Successfully implemented a comprehensive API tailored for Business Corporations, enriching the tool's functionality for proficient handling of corporate data and fostering business growth.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Leadership -->
+    <section class="education-leadership" id="education">
+        <div class="section-header animate-on-scroll">
+            <span class="section-tag">Background</span>
+            <h2>Education & Recognition</h2>
+        </div>
+        <div class="info-grid">
+            <div class="info-card animate-on-scroll">
+                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                <div class="edu-item">
+                    <h4>Bachelor of Commerce</h4>
+                    <div class="institution">Madras University</div>
+                    <div class="details">Sep 2018 – May 2021 | Chennai, Tamil Nadu</div>
+                    <div class="details" style="margin-top: 0.5rem; color: var(--text-secondary);">
+                        Coursework: Accounting Principles, Business Economics, Corporate Administration, Financial Management
+                    </div>
+                </div>
+                <div class="edu-item">
+                    <h4>Relevant Coursework</h4>
+                    <div class="details" style="color: var(--text-secondary);">
+                        Risk Operations • Data Science • Data Analysis • Excel
+                    </div>
+                </div>
+            </div>
+            <div class="info-card animate-on-scroll">
+                <h3><i class="fas fa-trophy"></i> Leadership & Awards</h3>
+                <div class="award-item">
+                    <h4><i class="fas fa-star" style="margin-right: 0.5rem;"></i>Star Performer – June 2022</h4>
+                    <p>Demonstrated leadership by independently managing customer and merchant support at Ippopay Technologies. Recognized for exceptional service, handling query escalations, and creating over 100 merchant accounts. Showed commitment by providing constant support, even outside standard business hours and during weekends.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-content">
+            <span class="section-tag">Get in Touch</span>
+            <h2>Let's Work Together</h2>
+            <p>I'm open to opportunities in Risk, Compliance, and Fintech. Feel free to reach out!</p>
+            <div class="contact-links">
+                <a href="mailto:kishore.rukmangadhan@gmail.com" class="contact-link">
+                    <i class="fas fa-envelope"></i>
+                    kishore.rukmangadhan@gmail.com
+                </a>
+                <a href="tel:+917448507309" class="contact-link">
+                    <i class="fas fa-phone"></i>
+                    +91 74485 07309
+                </a>
+                <a href="https://linkedin.com/in/kishore-rukmangadhan" target="_blank" class="contact-link">
+                    <i class="fab fa-linkedin"></i>
+                    LinkedIn Profile
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p> Kishore Rukmangadhan. Built with passion for Risk & Compliance.</p>
+    </div>
+
+    <script>
+        // Typewriter Effect
+        const phrases = [
+            "Risk & Compliance Analyst",
+            "Fraud Detection Specialist",
+            "AML / KYC Expert",
+            "Payment Ecosystem Guardian"
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterElement = document.getElementById('typewriter');
+
+        function typeWriter() {
+            const currentPhrase = phrases[phraseIndex];
+
+            if (isDeleting) {
+                typewriterElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(typeWriter, typeSpeed);
+        }
+
+        typeWriter();
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+            document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Counter animation for stats
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target + (element.dataset.suffix || '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start) + (element.dataset.suffix || '');
+                }
+            }, 16);
+        }
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const text = stat.textContent;
+                        const num = parseInt(text);
+                        const suffix = text.replace(/[0-9]/g, '');
+                        stat.dataset.suffix = suffix;
+                        stat.textContent = '0';
+                        animateCounter(stat, num);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const heroStats = document.querySelector('.hero-stats');
+        if (heroStats) statsObserver.observe(heroStats);
+    </script>
+</body>
+</html>
